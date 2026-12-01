@@ -126,24 +126,16 @@ const AboutHeader = memo(function AboutHeader() {
         }}
       >
         Turning ideas into{" "}
-        <span
-          className="font-bold px-1 text-white animate-pulse"
-          style={{
-            fontFamily: "var(--font-plus-jakarta-sans), sans-serif",
-            textTransform: "none",
-          }}
-        >
-          reality
-        </span>
+        <span className="about-title-accent">reality</span>
       </h2>
 
       {/* Subtitle */}
       <p
-        className="text-xs xs:text-sm sm:text-xl md:text-2xl mt-2.5 sm:mt-4 max-w-2xl mx-auto about-subtitle italic px-3 sm:px-0"
+        className="text-sm sm:text-lg md:text-xl mt-3 sm:mt-5 max-w-xl mx-auto about-subtitle italic px-3 sm:px-0 leading-relaxed"
         style={{
           fontFamily:
             'var(--font-playfair), "Playfair Display", Georgia, serif',
-          color: "rgba(255,255,255,0.95)",
+          color: "rgba(255,255,255,0.7)",
         }}
       >
         Developer by day, problem solver by nature. Let&apos;s build something
