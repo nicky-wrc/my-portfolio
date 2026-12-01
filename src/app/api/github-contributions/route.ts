@@ -10,7 +10,8 @@ export async function GET() {
       `https://github.com/users/${encodeURIComponent(siteConfig.github.handle)}/contributions`,
       {
         headers: { Accept: "text/html" },
-        next: { revalidate: 3600 },
+        // GitHub refreshes the public calendar within minutes; 15 minutes keeps it fresh without hammering it.
+        next: { revalidate: 900 },
         signal: AbortSignal.timeout(10000),
       },
     );
@@ -23,7 +24,7 @@ export async function GET() {
       updatedAt: new Date().toISOString(),
     };
     return Response.json(data, {
-      headers: { "Cache-Control": "public, max-age=300, s-maxage=3600" },
+      headers: { "Cache-Control": "public, max-age=120, s-maxage=900, stale-while-revalidate=3600" },
     });
   } catch {
     return Response.json(
