@@ -10,8 +10,9 @@ export async function GET() {
       `https://github.com/users/${encodeURIComponent(siteConfig.github.handle)}/contributions`,
       {
         headers: { Accept: "text/html" },
-        // GitHub refreshes the public calendar within minutes; 15 minutes keeps it fresh without hammering it.
-        next: { revalidate: 900 },
+        // Always fetch fresh here; the CDN header below is the only cache, so
+        // `updatedAt` is the real time the calendar was read from GitHub.
+        cache: "no-store",
         signal: AbortSignal.timeout(10000),
       },
     );
@@ -24,7 +25,8 @@ export async function GET() {
       updatedAt: new Date().toISOString(),
     };
     return Response.json(data, {
-      headers: { "Cache-Control": "public, max-age=120, s-maxage=900, stale-while-revalidate=3600" },
+      // CDN keeps a copy for 8 minutes, then may serve it 2 more while refetching: at most ~10 minutes old.
+      headers: { "Cache-Control": "public, max-age=60, s-maxage=480, stale-while-revalidate=120" },
     });
   } catch {
     return Response.json(
